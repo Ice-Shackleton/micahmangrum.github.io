@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="[Add a short portfolio description here.]" />
+  <title>Micah Mangrum — Data Science Student</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
+    :root {
+      --paper: #f0f2f3;
+      --ink: #20211f;
+      --muted: #777872;
+      --line: #c9cdcf;
+      --line-dark: #454640;
+      --red: #a8323a;
+      --serif: 'EB Garamond', Garamond, serif;
+      --sans: 'EB Garamond', Garamond, serif;
+    }
+    * { box-sizing: border-box; font-family: var(--serif); }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .shell { width: min(1120px, calc(100% - 56px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line-dark); background: var(--paper);  }
+    .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .brand-mark { width: 10px; height: 10px; border: 1px solid var(--ink); border-radius: 50%; position: relative; }
+    .brand-mark::after { content: ''; position: absolute; width: 4px; height: 4px; top: 2px; left: 2px; background: var(--red); border-radius: 50%; }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link, .projects-toggle { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; padding: 10px 13px; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; transition: none; }
+    .nav-link:hover, .projects-toggle:hover, .nav-link[aria-current="page"] { color: var(--ink); }
+    .nav-link[aria-current="page"]::after { content: ''; width: 4px; height: 4px; background: var(--red); border-radius: 50%; }
+    .chevron { width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .18s; }
+    .projects-menu { position: absolute; top: calc(100% + 1px); right: 0; width: 254px; padding: 8px; border: 1px solid var(--line-dark); background: var(--paper); box-shadow: 5px 5px 0 rgba(32,33,31,.08); opacity: 0; visibility: hidden; transform: translateY(5px); transition: opacity .08s, visibility .08s; }
+    .projects-item:hover .projects-menu, .projects-item:focus-within .projects-menu, .projects-item.open .projects-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .projects-item.open .chevron { transform: rotate(225deg) translate(-1px,-1px); }
+    .menu-label { padding: 8px 10px 6px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .projects-menu a { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; color: var(--ink); font-size: 14px; }
+    .projects-menu a:hover { background: #e7e9ea; }
+    .projects-menu small { color: var(--muted); font-size: 12px; }
+    main { min-height: calc(100vh - 220px); }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--red); }
+    .hero { padding: clamp(76px, 12vw, 148px) 0 88px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 70px; align-items: end; }
+    h1 { max-width: 760px; margin: 22px 0 20px; font-family: var(--serif); font-size: clamp(48px, 8vw, 88px); font-weight: 400; line-height: .98; letter-spacing: -.055em; }
+    h1 em { font-weight: 400; color: var(--red); }
+    .intro { max-width: 600px; color: #5f605b; font-size: clamp(18px, 2.1vw, 21px); line-height: 1.65; }
+    .intro strong { color: var(--ink); font-weight: 500; }
+    .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 28px; }
+    h2 { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 46px); font-weight: 400; line-height: 1.05; letter-spacing: -.04em; }
+    .section-note { max-width: 260px; color: var(--muted); font-size: 13px; text-align: right; }
+    .project-list { border-top: 1px solid var(--line-dark); }
+    .project-card { display: grid; grid-template-columns: 52px minmax(0, 1fr) 180px 20px; gap: 20px; align-items: center; padding: 24px 8px; border-bottom: 1px solid var(--line); transition: background .08s; }
+    .project-card:hover { padding-inline: 16px; background: rgba(222,227,229,.55); }
+    .project-index, .project-meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .project-title { margin: 0 0 4px; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -.02em; }
+    .project-summary { margin: 0; color: var(--muted); font-size: 14px; }
+    .project-meta { text-align: right; line-height: 1.8; }
+    .project-arrow { font-size: 18px; color: var(--red); transition: none; }
+    .project-card:hover .project-arrow { transform: translate(3px,-3px); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+    .about-copy { max-width: 490px; color: #5f605b; font-size: 16px; }
+    .about-copy p:first-child { margin-top: 0; }
+    .about-copy strong { color: var(--ink); font-weight: 500; }
+    .method-list { border-top: 1px solid var(--line-dark); }
+    .method { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .method span:last-child { color: var(--muted); text-align: right; }
+    .detail { padding: 90px 0 110px; min-height: 54vh; }
+    .back-link { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 54px; color: var(--muted); font-size: 13px; }
+    .back-link:hover { color: var(--red); }
+    .detail h1 { max-width: 760px; font-size: clamp(42px, 7vw, 72px); }
+    .detail-lede { max-width: 640px; color: #5f605b; font-size: 18px; }
+    .detail-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--line-dark); }
+    .fact-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .fact-value { margin-top: 5px; font-size: 14px; }
+    .contact { padding: 34px 0; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .contact-caption { color: var(--muted); font-size: 13px; }
+    .contact-caption b { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .socials { display: flex; gap: 8px; }
+    .social-link { border: 1px solid var(--line-dark); padding: 9px 13px; font-size: 12px; transition: none; }
+    .social-link:hover { color: var(--paper); background: var(--ink); }
+    .copyright { padding: 14px 0 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+    .view[hidden] { display: none; }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 36px, 560px); }
+      .nav { min-height: 60px; }
+      .nav-links { gap: 0; }
+      .nav-link, .projects-toggle { padding: 9px 8px; font-size: 12px; }
+      .brand { font-size: 10px; gap: 7px; }
+      .hero { padding: 78px 0 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .section { padding: 55px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .section-note { text-align: left; }
+      .project-card { grid-template-columns: 30px minmax(0,1fr) 18px; gap: 12px; padding: 19px 2px; }
+      .project-meta { display: none; }
+      .project-title { font-size: 19px; }
+      .project-summary { font-size: 13px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .detail { padding: 66px 0 84px; }
+      .back-link { margin-bottom: 42px; }
+      .detail-facts { grid-template-columns: 1fr; gap: 16px; margin-top: 38px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .projects-menu { right: -46px; width: min(260px, calc(100vw - 32px)); }
+    }
+    @media (max-width: 390px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { letter-spacing: .04em; }
+      .nav-link, .projects-toggle { padding-inline: 6px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Micah: home"><span class="brand-mark" aria-hidden="true"></span>Micah Mangrum</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#home" data-nav="home">Home</a></li>
+        <li class="projects-item" id="projects-nav">
+          <button class="projects-toggle" id="projects-toggle" aria-expanded="false" aria-controls="projects-menu">Projects <span class="chevron" aria-hidden="true"></span></button>
+          <div class="projects-menu" id="projects-menu" role="menu" aria-label="Project pages">
+            <div class="menu-label">Selected work</div>
+            <a href="mapping-the-wild.html" role="menuitem"><span>Mapping the Wild</span><small>01</small></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="view" id="home-view">
+      <section class="hero shell" id="home">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Data science student · Provo, Utah</div>
+            <h1>I'm just trying to survive, man</h1>
+            <p class="intro">Placeholder</p>
+          </div>
+        </div>
+      </section>
+      <section class="section shell" id="projects">
+        <div class="section-head">
+          <div><div class="eyebrow">Project selection</div><h2>Selected projects</h2></div>
+          <p class="section-note">A statistical study of user reviews of park trails</p>
+        </div>
+        <div class="project-list">
+          <a class="project-card" href="mapping-the-wild.html" aria-label="Read Mapping the Wild: a statistical study of national park trail reviews">
+            <span class="project-index">01 / 01</span><div><h3 class="project-title">Mapping the Wild</h3><p class="project-summary">What do trail reviews reveal about route layout, natural features, and park experience?</p></div><span class="project-meta">Regression analysis<br />R · tidyverse</span><span class="project-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+      <section class="section shell" id="about">
+        <div class="about-grid">
+          <div><div class="eyebrow">About</div><h2>[About heading]</h2></div>
+          <div class="about-copy">
+            <p>[Placeholder: Add a paragraph about your approach and the problems you like to work on.]</p>
+            <p>[Placeholder: Add relevant experience, background, or accomplishments.]</p>
+            <div class="method-list" aria-label="Methods and tools">
+              <div class="method"><span>Methods</span><span>[Add methods]</span></div>
+              <div class="method"><span>Tools</span><span>[Add tools]</span></div>
+              <div class="method"><span>Outside work</span><span>[Add interests]</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <article class="view detail shell" id="project-view" hidden>
+      <a class="back-link" href="#projects">← <span>Back to selected projects</span></a>
+      <div class="eyebrow" id="detail-kicker">Project study</div>
+      <h1 id="detail-title"></h1>
+      <p class="detail-lede" id="detail-lede"></p>
+      <div class="detail-facts" id="detail-facts"></div>
+    </article>
+  </main>
+  <footer class="shell">
+    <div class="contact">
+      <div class="contact-inner">
+        <div class="contact-caption"><b>[Add a contact heading]</b>[Placeholder]</div>
+        <div class="socials">
+          <a class="social-link" href="https://www.linkedin.com/in/micah-mangrum-0aba893ab/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="social-link" href="https://github.com/Ice-Shackleton" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="social-link" href="mailto:your.email@example.com">Email ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> Micah Mangrum <span style="float:right">why are you looking down here</span></div>
+  </footer>
+  <script>
+    const projectPages = {
+      'project-one': { title: 'Mapping The Wild', kicker: 'School · 2026', lede: 'Analyzing What Makes a Trail Elite', facts: [['Question', 'What trail factors are associated with popularity?'], ['Approach', 'ANOVA Analysis'], ['Outcome', 'A big mess'] ] },
+
+    };
+    const toggle = document.getElementById('projects-toggle');
+    const projectNav = document.getElementById('projects-nav');
+    const homeView = document.getElementById('home-view');
+    const projectView = document.getElementById('project-view');
+    const menu = document.getElementById('projects-menu');
+    toggle.addEventListener('click', () => {
+      const open = projectNav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (event) => {
+      if (!projectNav.contains(event.target)) {
+        projectNav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        projectNav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+    function renderRoute() {
+      const id = location.hash.replace(/^#/, '') || 'home';
+      const page = projectPages[id];
+      homeView.hidden = Boolean(page);
+      projectView.hidden = !page;
+      projectNav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (page) {
+        document.getElementById('detail-kicker').textContent = page.kicker;
+        document.getElementById('detail-title').textContent = page.title;
+        document.getElementById('detail-lede').textContent = page.lede;
+        document.getElementById('detail-facts').innerHTML = page.facts.map(([label, value]) => `<div><div class="fact-label">${label}</div><div class="fact-value">${value}</div></div>`).join('');
+        document.querySelectorAll('[data-nav]').forEach(link => link.removeAttribute('aria-current'));
+        window.scrollTo(0, 0);
+      } else {
+        document.querySelectorAll('[data-nav]').forEach(link => link.setAttribute('aria-current', link.dataset.nav === id ? 'page' : 'false'));
+        requestAnimationFrame(() => {
+          const target = document.getElementById(id);
+          if (target && id !== 'home') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+    window.addEventListener('hashchange', renderRoute);
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderRoute();
+  </script>
+</body>
+</html>
